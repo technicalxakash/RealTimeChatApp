@@ -1,27 +1,36 @@
-import mongoose from "mongoose";
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/database.js";
 
-const userModel = new mongoose.Schema({
-    fullName:{
-        type:String,
-        required:true
+const User = sequelize.define("User", {
+    id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
     },
-    username:{
-      type:String,
-      required:true,
-      unique:true
+    fullName: {
+        type: DataTypes.STRING,
+        allowNull: false,
     },
-    password:{
-        type:String,
-        required:true
+    username: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        unique: true,
     },
-    profilePhoto:{
-        type:String,
-        default:""
+    password: {
+        type: DataTypes.STRING,
+        allowNull: false,
     },
-    gender:{
-        type:String,
-        enum:["male", "female"],
-        required:true
-    }
-}, {timestamps:true});
-export const User = mongoose.model("User", userModel);
+    profilePhoto: {
+        type: DataTypes.STRING,
+        defaultValue: "",
+    },
+    gender: {
+        type: DataTypes.ENUM("male", "female"),
+        allowNull: false,
+    },
+}, {
+    timestamps: true,
+});
+
+export { User };
+export default User;

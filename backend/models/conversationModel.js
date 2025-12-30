@@ -1,13 +1,15 @@
-import mongoose from "mongoose";
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/database.js";
 
-const conversationModel = new mongoose.Schema({
-    participants:[{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User"
-    }],
-    messages:[{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Message"
-    }]
-},{timestamps:true});
-export const Conversation = mongoose.model("Conversation", conversationModel);
+const Conversation = sequelize.define("Conversation", {
+    id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
+    },
+}, {
+    timestamps: true,
+});
+
+export { Conversation };
+export default Conversation;

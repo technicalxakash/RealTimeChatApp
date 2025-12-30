@@ -11,9 +11,9 @@ const Messages = () => {
     return (
         <div className='px-4 flex-1 overflow-auto'>
             {
-               messages && messages?.map((message) => {
+                messages && messages?.map((message) => {
                     return (
-                        <Message key={message._id} message={message} />
+                        <Message key={message.id || message._id} message={message} />
                     )
                 })
             }
